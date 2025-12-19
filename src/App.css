@@ -1,0 +1,48 @@
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  background: #1e3a8a;
+  color: white;
+  padding: 12px 20px;
+  align-items: center;
+}
+.navbar a {
+  color: white;
+  margin: 0 10px;
+  text-decoration: none;
+}
+.logout-btn {
+  background: #2563eb;
+  border: none;
+  color: white;
+  padding: 6px 12px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+/* Dashboard layout */
+.dashboard {
+  display: flex;
+  justify-content: space-between;
+  margin: 30px;
+}
+.impact-card, .events-card {
+  width: 45%;
+  background: #f1f5f9;
+  padding: 20px;
+  border-radius: 10px;
+}
+.event {
+  display: flex;
+  justify-content: space-between;
+  margin: 10px 0;
+}
+.event button {
+  background: #2563eb;
+  border: none;
+  color: white;
+  padding: 6px 12px;
+  border-radius: 5px;
+  cursor: pointer;
+}

@@ -1,0 +1,149 @@
+/* Reset */
+* {
+  margin: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Full-screen container with background */
+.welcome-container {
+  position: relative;
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+  justify-content: flex-end; /* right side */
+  align-items: center;
+  overflow: hidden;
+  background-size: cover;
+  background-position: center;
+}
+
+/* Gradient overlay */
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(135deg, rgba(0,0,0,0.6), rgba(0,0,0,0.2));
+  z-index: 1;
+}
+
+/* Top-right login/signup buttons */
+.top-right-buttons {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  display: flex;
+  gap: 15px;
+  z-index: 2;
+}
+
+/* Blue 3D buttons with equal size */
+.small-btn {
+  font-size: 16px;
+  font-weight: 600;
+  color: #fff;
+  background: #007bff;           
+  border: 2px solid #0056b3;
+  box-shadow: 0 5px 0 #0056b3, 0 8px 15px rgba(0,0,0,0.3); 
+  border-radius: 12px;
+
+  width: 130px;    /* fixed width */
+  height: 45px;    /* fixed height */
+  
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.small-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 0 #003d80, 0 12px 20px rgba(0,0,0,0.3);
+}
+
+/* Right-side Logo + App Name */
+.logo-section {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center; 
+  text-align: center;
+  margin-right: 50px;
+  animation: fadeIn 1.5s ease forwards;
+}
+
+/* Logo size & float animation */
+.logo {
+  width: 220px;  
+  height: 220px;
+  object-fit: contain;
+  margin-bottom: -40px;
+  animation: float 3s ease-in-out infinite;
+}
+
+/* App name styling with 3D effect and animation */
+.app-name {
+  font-size: 38px;
+  font-weight: 700;
+  color: #20a4a2;
+  line-height: 1.2;
+
+  /* 3D shadow effect */
+  text-shadow: 
+    2px 2px 0 #178f8d,
+    4px 4px 0 #107373,
+    6px 6px 0 #095757,
+    8px 8px 0 #003a3a;
+
+  /* Animation */
+  opacity: 0;
+  transform: translateY(30px);
+  animation: textFadeIn 1.5s ease forwards;
+  animation-delay: 0.5s;
+}
+
+@keyframes textFadeIn {
+  0% { opacity: 0; transform: translateY(30px) scale(0.8); }
+  50% { opacity: 0.7; transform: translateY(-5px) scale(1.05); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Float animation for logo */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-15px); }
+}
+
+/* Fade-in animation for logo section */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateX(50px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* Responsive for mobile */
+@media (max-width: 768px) {
+  .welcome-container {
+    justify-content: center;
+    padding: 0 20px;
+  }
+  .logo-section {
+    margin-right: 0;
+  }
+  .app-name {
+    font-size: 28px;
+  }
+  .logo {
+    width: 180px;
+    height: 180px;
+  }
+  .top-right-buttons {
+    flex-direction: column;
+    top: 15px;
+    right: 15px;
+    gap: 10px;
+  }
+}
