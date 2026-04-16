@@ -1,5 +1,6 @@
 // src/pages/VolunteerDashboard.js
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
+import axios from "axios";
 import { Link } from "react-router-dom"; // ✅ for navigation
 import { FaUserCircle, FaBell, FaComments, FaMapMarkerAlt } from "react-icons/fa"; // Icons
 
@@ -7,18 +8,57 @@ function VolunteerDashboard() {
   const [eventsJoined, setEventsJoined] = useState(0);
   const [hoursVolunteered, setHoursVolunteered] = useState(0);
   const [certificates, setCertificates] = useState(0);
+  const [loading, setLoading] = useState(true);
 
   const volunteerName = "Volunteer Dashboard";
 
+  // Fetch volunteer data from API
+  useEffect(() => {
+    const fetchVolunteerData = async () => {
+      setLoading(true);
+      const token = localStorage.getItem("token");
+      
+      if (!token) {
+        setLoading(false);
+        return;
+      }
+
+      try {
+        const res = await axios.get(
+          "http://192.168.137.39:5000/api/events/my-events",
+          { headers: { Authorization: `Bearer ${token}` } }
+        );
+        
+        const events = res.data || [];
+        
+        // Calculate approved events
+        const approvedCount = events.filter((e) => e.status === "approved").length;
+        setEventsJoined(approvedCount);
+        
+        // Calculate hours volunteered (approved events * 3 hours placeholder)
+        setHoursVolunteered(approvedCount * 3);
+        
+        // Calculate certificates (count of approved events)
+        setCertificates(approvedCount);
+      } catch (err) {
+        console.error("Failed to fetch volunteer data:", err);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchVolunteerData();
+  }, []);
+
   // Nav items with Dashboard highlighted
   const navItems = [
-    { name: "Dashboard", path: "/VolunteerDashboard" }, // updated path
-    { name: "Events", path: "/myevents" },
-    { name: "Participation", path: "/participation" },
+    { name: "Dashboard", path: "/VolunteerDashboard" },
+    { name: "Browse Events", path: "/myevents" },
+    { name: "My Participations", path: "/participation" },
     { name: "Reports", path: "/reports" },
     { name: "Certificates", path: "/certificates" },
-    { name: "Chat", path: "/chat", icon: <FaComments /> },
-    { name: "Nearby", path: "/nearby", icon: <FaMapMarkerAlt /> },
+    { name: "Chat", path: "/chat" },
+    { name: "Nearby", path: "/nearby" }
   ];
 
   // Styles

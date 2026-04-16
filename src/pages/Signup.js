@@ -12,32 +12,48 @@ function Signup() {
   const navigate = useNavigate();
 
   const handleSubmit = async (e) => {
-    e.preventDefault();
+    e.preventDefault(); // ✅ prevent default page reload
+
     if (password !== confirmPassword) {
       alert("Passwords do not match!");
       return;
     }
 
     try {
+      // ✅ POST request to backend (correct URL and method)
       const response = await axios.post(
-        "http://192.168.137.5:5000/api/auth/register",
+        "http://192.168.137.39:5000/api/auth/register", // backend URL
         {
           name: fullName,
           email,
           password,
           role,
+        },
+        {
+          headers: {
+            "Content-Type": "application/json",
+            "Cache-Control": "no-cache", // prevent 304 caching
+          },
         }
       );
 
+      console.log("Signup Response:", response);
+      console.log("Response data:", response.data); // ✅ check token
+
       const { token, user } = response.data;
 
-      // Store in localStorage
+      if (!token) {
+        alert("Signup failed: No token received from backend.");
+        return;
+      }
+
+      // ✅ Store token and user info
       localStorage.setItem("token", token);
       localStorage.setItem("userId", user.id);
       localStorage.setItem("userRole", role);
       localStorage.setItem("userName", fullName);
 
-      // Redirect based on role
+      // ✅ Redirect based on role
       if (role === "volunteer") navigate("/VolunteerDashboard");
       else if (role === "organization") navigate("/organization");
       else if (role === "admin") navigate("/admin");
@@ -65,7 +81,6 @@ function Signup() {
             onChange={(e) => setFullName(e.target.value)}
             required
           />
-
           <input
             type="email"
             placeholder="Email Address"
@@ -73,7 +88,6 @@ function Signup() {
             onChange={(e) => setEmail(e.target.value)}
             required
           />
-
           <input
             type="password"
             placeholder="Password"
@@ -81,7 +95,6 @@ function Signup() {
             onChange={(e) => setPassword(e.target.value)}
             required
           />
-
           <input
             type="password"
             placeholder="Confirm Password"

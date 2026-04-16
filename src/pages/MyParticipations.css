@@ -1,0 +1,225 @@
+/* styles for MyParticipations page - optimized for 16:9 screens */
+body, html {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.mp-container {
+  width: 100vw;
+  min-height: 100vh;
+  padding: 40px;
+  font-family: "Inter", sans-serif;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: linear-gradient(135deg, #eef2f3 0%, #d9e4ec 100%);
+}
+
+.mp-grid {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  transition: all 0.3s ease;
+  width: 100%;
+  max-width: 1200px;
+}
+
+/* 2 columns on desktop (16:9 screens) */
+@media (min-width: 1024px) {
+  .mp-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* 1 column on tablets and smaller */
+@media (max-width: 1023px) {
+  .mp-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.mp-card {
+  border: 1px solid #e0e0e0;
+  padding: 16px 20px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.mp-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+}
+
+.mp-button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.3s ease, transform 0.2s ease;
+  font-size: 0.95rem;
+  width: 100%;
+}
+
+.mp-button.leave {
+  background: #dc3545;
+  color: #fff;
+  margin-top: 12px;
+}
+
+.mp-button.leave:hover:not([disabled]) {
+  background: #c82333;
+}
+
+.mp-button.leave:active:not([disabled]) {
+  transform: scale(0.98);
+}
+
+/* delete button for rejected events matches leave styling */
+.mp-button.delete {
+  background: #dc3545;
+  color: #fff;
+  margin-top: 12px;
+}
+
+.mp-button.delete:hover:not([disabled]) {
+  background: #c82333;
+}
+
+.mp-button.delete:active:not([disabled]) {
+  transform: scale(0.98);
+}
+
+.mp-button.delete[disabled] {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.mp-button[disabled], .mp-button.leave[disabled] {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* additional utility styles */
+.mp-heading {
+  font-size: 2.2rem;
+  font-weight: 700;
+  margin: 0 0 20px 0;
+  color: #110404;
+  width: 100%;
+  max-width: 1200px;
+  text-align: left;
+}
+
+.mp-loading,
+.mp-empty {
+  text-align: center;
+  font-size: 1.1rem;
+  color: #555;
+  padding: 60px 20px;
+  width: 100%;
+  max-width: 1200px;
+}
+
+/* spinner icon before loading text */
+.mp-loading::before {
+  content: "";
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  border: 3px solid #ccc;
+  border-top-color: var(--primary, #e67300);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin-right: 8px;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Toggle button for expandable details */
+.mp-toggle {
+  background: none;
+  border: none;
+  color: #ff7f00;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 4px 0;
+  margin-bottom: 12px;
+  transition: color 0.2s ease;
+}
+
+.mp-toggle:hover {
+  color: #ff6500;
+  text-decoration: underline;
+}
+
+/* Expandable details section */
+.mp-details {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+  margin: 0;
+  padding: 0;
+}
+
+.mp-details.open {
+  max-height: 500px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #f0f0f0;
+}
+
+.mp-badge {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 16px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin: 8px 0 12px 0;
+}
+
+.mp-badge.approved {
+  background: #28a745;
+  color: #fff;
+}
+
+.mp-badge.pending {
+  background: #ffc107;
+  color: #000;
+}
+
+.mp-badge.rejected {
+  background: #dc3545;
+  color: #fff;
+}
+
+.mp-date {
+  font-size: 0.9rem;
+  color: #999;
+  margin: 6px 0 14px 0;
+  font-weight: 500;
+}
+
+.mp-extra {
+  font-size: 0.95rem;
+  color: #555;
+  margin: 8px 0;
+  line-height: 1.5;
+}
+
+.mp-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin: 0 0 6px 0;
+  color: #333;
+}
+

@@ -3,6 +3,7 @@ import React from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 
 // Pages / Components
+import MyParticipations from "./pages/MyParticipations";
 import Welcome from "./pages/welcome";
 import Login from "./pages/Login";
 import Signup from "./pages/Signup";
@@ -37,6 +38,10 @@ function App() {
         {/* Navbar routes (linked from OrganizationDashboard) */}
         <Route path="/features" element={<FeaturesPage />} />
         <Route path="/myevents" element={<EventsPage />} />
+
+        <Route path="/participation" element={<MyParticipations />} />
+
+        
         <Route path="/volunteers" element={<VolunteersPage />} />
         <Route path="/reports" element={<ReportsPage />} />
         <Route path="/messages" element={<MessagesPage />} />
